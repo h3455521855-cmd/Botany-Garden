@@ -1,0 +1,222 @@
+.tools,
+.switchos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#phone {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+#guide {
+  padding: 22px;
+  width: min(94%, 465px);
+  max-height: 86vh;
+  overflow: auto;
+}
+#guide p,
+.boot p {
+  line-height: 1.75;
+  font-size: 15px;
+  margin: 10px 0 18px;
+  color: #435b4f;
+}
+#guide input {
+  padding: 10px 12px;
+  border: 1px solid #cfdacd;
+  border-radius: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+#guide h2 {
+  font-size: 23px;
+}
+#guide h3 {
+  font-size: 18px;
+}
+.switchos {
+  margin-top: 14px;
+  background: var(--soft);
+  border-radius: 13px;
+  padding: 4px;
+}
+.switchos button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+}
+.switchos [aria-pressed="true"] {
+  background: white;
+  font-weight: bold;
+  box-shadow: 0 2px 6px #143a2620;
+}
+#hideGuide {
+  width: 38px;
+  font-size: 26px;
+}
+.boot {
+  max-width: 520px;
+  margin: auto;
+  text-align: center;
+}
+.boot .btn {
+  width: fit-content;
+  margin: auto;
+}
+dialog:not([open]) {
+  display: none;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+@media (min-width: 931px) and (max-width: 1180px) {
+  #find {
+    width: auto;
+  }
+  #find kbd {
+    display: none;
+  }
+  nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 805px) and (min-width: 711px) {
+  nav {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+  .tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 710px) {
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 33px;
+  }
+  .bar {
+    height: 59px;
+  }
+  #phone,
+  #find {
+    width: 40px;
+    height: 40px;
+  }
+  #finder input,
+  input,
+  select {
+    font-size: 16px;
+  }
+  .wrap {
+    width: 93%;
+  }
+  nav a {
+    min-height: 48px;
+  }
+  .resultNext {
+    scroll-margin-bottom: calc(87px + env(safe-area-inset-bottom));
+  }
+  .switcher {
+    margin: 12px 0;
+  }
+  .landscape {
+    height: 144px;
+  }
+  main:has(.garden) {
+    padding-top: 11px;
+  }
+  .pin:before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+  }
+  .option {
+    min-height: 49px;
+  }
+  .sheet .btn,
+  .piece {
+    min-height: 42px;
+  }
+  #zoom {
+    height: 95vh;
+    height: 95dvh;
+  }
+  .question h2 {
+    font-size: 19px;
+  }
+  .question {
+    width: 100%;
+  }
+  #canvas {
+    overscroll-behavior: contain;
+  }
+  .src {
+    min-height: 38px;
+  }
+  .switcher button {
+    min-height: 54px;
+  }
+}
+@supports not (width: 1cqw) {
+  .garden .specimen {
+    display: flex;
+    justify-content: center;
+  }
+  .garden .specimen .crop {
+    height: 100%;
+    width: auto !important;
+    max-width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .landscape {
+    height: 125px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .switcher button {
+    font-size: 12px;
+  }
+  .album {
+    bottom: 8px;
+  }
+  .landscape h1 {
+    font-size: 26px;
+  }
+  .daily {
+    font-size: 11px;
+  }
+  .question h2 {
+    font-size: 18px;
+  }
+}
+
+.printtext p {
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+  margin-top: 12px;
+}
+.printtext p:last-child {
+  font-size: 18px;
+}
+.printtext summary {
+  cursor: pointer;
+  font-weight: 600;
+}

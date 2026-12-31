@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-device="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fafbf7" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Botany Garden · 植物学复习室</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="game.css" />
+    <meta name="description" content="看图辨认根尖、叶、花与果实，练习配对、排序与填空。" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="植物学" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="leaf180.png" />
+    <link rel="manifest" href="botany.webmanifest" />
+    <link rel="stylesheet" href="touch.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#garden"><img src="mark.svg" alt="" />植物学复习室</a>
+        <nav></nav>
+        <div class="tools">
+          <button id="phone" aria-label="手机使用与分享"></button
+          ><button id="find" aria-label="搜索图版"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="boot panel">
+        <img width="52" src="mark.svg" alt="" />
+        <h2>正在打开植物学复习室</h2>
+        <p>请用浏览器打开解压后的 index.html，并启用 JavaScript。</p>
+        <a class="btn" href="./index.html">重新加载</a>
+      </section>
+    </main>
+    <footer class="wrap">植物学复习室<span>复习记录保存在当前浏览器</span></footer>
+    <dialog id="finder"></dialog>
+    <dialog id="zoom"></dialog>
+    <div role="status" id="toast"></div>
+    <dialog id="guide"></dialog>
+    <script src="touch.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.env*
+*.token
+*.pem
+*.zip
+*.pdf
+*.ppt*
+private/
