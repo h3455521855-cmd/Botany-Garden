@@ -220,3 +220,51 @@ a {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* Mobile navigation stays above the host attribution and reporting controls. */
+@media (max-width: 710px) {
+  body {
+    --inset: env(safe-area-inset-bottom, 0px);
+    --host-row: 36px;
+    --dock: calc(64px + var(--host-row) + var(--inset));
+    padding-bottom: var(--dock);
+  }
+  @supports selector(body:has(a)) {
+    body:not(:has(> a[data-deed-badge], > a[data-deed-report])) {
+      --host-row: 0px;
+    }
+  }
+  .bar nav {
+    height: var(--dock);
+    padding: 3px env(safe-area-inset-right, 0px)
+      calc(3px + var(--host-row) + var(--inset)) env(safe-area-inset-left, 0px);
+  }
+  .bar nav a {
+    min-width: 0;
+    min-height: 48px;
+  }
+  body > a[data-deed-badge],
+  body > a[data-deed-report] {
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0 9px !important;
+    line-height: 28px !important;
+    background: #edf3ed !important;
+    color: #345442 !important;
+    opacity: 1 !important;
+    white-space: nowrap !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+  body > a[data-deed-badge] {
+    right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+  }
+  body > a[data-deed-report] {
+    left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+    right: auto !important;
+  }
+  #toast {
+    bottom: calc(var(--dock) + 12px);
+  }
+  .resultNext {
+    scroll-margin-bottom: calc(var(--dock) + 14px);
+  }
+}
