@@ -2,7 +2,11 @@
 
 ## [▶ 在线体验植物学闯关](https://botany-garden-demo-7c589a4.deed.page/)
 
-**手机和电脑都能玩，无需下载。** 点击上方链接或下方图片，进入后点图上的字母作答。若应用内打不开，请用 Safari 或 Chrome 打开链接。
+[查看作品展示 PDF](docs/Botany-Garden.pdf) · [下载单文件离线版](https://github.com/h3455521855-cmd/Botany-Garden/raw/refs/heads/main/docs/Botany-Garden.html) · [打开我的收藏](https://botany-garden-demo-7c589a4.deed.page/#stars)
+
+**手机上直接点「在线体验」，无需登录或下载 ZIP。** 进入后点图上的字母作答。如果聊天软件内打不开，请复制链接到 Safari 或 Chrome。
+
+电脑上想离线练习，下载上方的 HTML 文件，用 Edge 或 Chrome 打开即可。收藏、错题和进度保存在当前浏览器内，在线版与离线版各自保存。
 
 [![点击进入植物学闯关，温室旁的向日葵与植物园小径](garden.webp)](https://botany-garden-demo-7c589a4.deed.page/)
 
@@ -16,16 +20,14 @@
 
 1. 在「看图识别」中，点图上的字母或下方选项。提交后可以查看图注和标注位置。
 2. 切换到「术语配对」「顺序拼图」或「图注填空」。答错的题进入「错题本」，答对后自动移出。
-3. 在「章节总览」里点开图版，放大细看，收藏难点。按 **/** 搜索术语，用方向键翻页。
+3. 打开[花的结构图](https://botany-garden-demo-7c589a4.deed.page/#read/unit1/1)，点「收藏」，再从「我的收藏」中找回这张图。电脑上按 **/** 搜索术语，用方向键翻页。
 4. 打开「记忆卡片」，先回忆再翻卡，把不熟悉的内容标为「待巩固」。每答对 5 道不同的闯关题，可点亮一幅植物插画。
 
 开源版包含 2 个单元、4 张原创示意图、16 张记忆卡和 52 道练习。图版用于识别结构，绘制比例经过简化。课程版使用的教学课件、原文题库与个人学习记录均未收录。
 
 ## 运行与验证
 
-**[下载开源版源码 ZIP](https://github.com/h3455521855-cmd/Botany-Garden/archive/refs/heads/main.zip)** · 适合电脑离线使用。手机请优先点击页面顶部的「在线体验植物学闯关」。
-
-直接打开解压后的文件即可使用。需要在本机测试离线缓存时，在仓库根目录运行以下命令，然后访问 [本地页面](http://localhost:8000/)。
+[下载开源版源码 ZIP](https://github.com/h3455521855-cmd/Botany-Garden/archive/refs/heads/main.zip)，解压后打开 **index.html**。需要在本机测试离线缓存时，在仓库根目录运行以下命令，然后访问 [本地页面](http://localhost:8000/)。
 
 ~~~sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -33,10 +35,12 @@ python -m http.server 8000 --bind 127.0.0.1
 
 网站可由任意静态服务器托管。使用 HTTPS 或 localhost 时，可从手机分享菜单选择「保存到本机」。学习进度保存在当前浏览器的本地存储中，清除站点数据会删除记录。不同设备之间不会自动同步。
 
-开发测试只需 Node.js 18 或更新版本。
+使用 Node.js 18 或更新版本，依次测试源码、生成单文件版并验证打包后的练习与收藏功能。
 
 ~~~sh
 node test/smoke.cjs
+node test/standalone.cjs
+node test/smoke.cjs --portable
 ~~~
 
 ## 添加图版
@@ -48,6 +52,8 @@ node test/smoke.cjs
 ~~~sh
 node test/export.cjs
 node test/smoke.cjs
+node test/standalone.cjs
+node test/smoke.cjs --portable
 ~~~
 
 | 文件 | 用途 |
@@ -60,11 +66,11 @@ node test/smoke.cjs
 
 ## English
 
-[Play in your browser](https://botany-garden-demo-7c589a4.deed.page/) · No download required.
+[Play in your browser](https://botany-garden-demo-7c589a4.deed.page/) · [Project PDF](docs/Botany-Garden.pdf) · [Offline HTML](https://github.com/h3455521855-cmd/Botany-Garden/raw/refs/heads/main/docs/Botany-Garden.html)
 
 Botany Garden is a Chinese-language, browser-based plant anatomy study tool. Explore four original diagrams, review 16 flashcards and practise with 52 identification, matching, sequencing and fill-in questions. Missed items go into a retry list.
 
-Download the ZIP, extract it and open **index.html** in a modern browser. No package installation or account is required. Progress stays in the current browser. The public demo includes its own diagrams and exercises and excludes the classroom slide collection.
+On mobile, tap the play link. On desktop, you can also download the standalone HTML file and open it offline. No installation or account is required. Online and offline progress are stored separately in your browser. The public demo includes its own diagrams and exercises and excludes the classroom slide collection.
 
 Run **node test/smoke.cjs** to check the main interactions. To add material, edit the lessons in **data.js** and rebuild the diagram previews with **node test/export.cjs**.
 

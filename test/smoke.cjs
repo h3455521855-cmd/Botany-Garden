@@ -4,6 +4,19 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const path = require("node:path");
 const readFile = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+const bundle = process.argv.includes("--portable") ? readFile("docs/Botany-Garden.html") : null;
+const scripts = new Map();
+if (bundle !== null) {
+  const blocks = Array.from(bundle.matchAll(/<script>([\s\S]*?)<\/script>/g), (m) => m[1]);
+  assert.equal(blocks.length, 4);
+  new vm.Script(blocks[0]);
+  assert(!blocks[0].includes("serviceWorker"));
+  assert(blocks[0].includes("https://botany-garden-demo-7c589a4.deed.page/"));
+  ["data.js", "app.js", "game.js"].forEach((file, i) => {
+    assert.equal(blocks[i + 1].trim(), readFile(file).trim(), "Rebuild portable " + file);
+    scripts.set(file, blocks[i + 1]);
+  });
+}
 const cache = new Map();
 const localStorage = {
   setItem(k, v) {
@@ -48,12 +61,17 @@ function openApp() {
     setTimeout() {},
     clearTimeout() {},
     assert,
+    press(action) {
+      for (const f of clicks)
+        f({ target: { closest: (k) => (k === "[data-do]" ? { dataset: { do: action } } : null) } });
+    },
     play(game) {
       for (const f of clicks)
         f({ target: { closest: (k) => (k === "[data-game]" ? { dataset: { game } } : null) } });
     },
   });
-  for (let f of ["data.js", "app.js", "game.js"]) vm.runInContext(readFile(f), ctx, { filename: f });
+  for (const f of ["data.js", "app.js", "game.js"])
+    vm.runInContext(scripts.get(f) ?? readFile(f), ctx, { filename: f });
   return (code) => vm.runInContext(code, ctx);
 }
 const run = openApp();
@@ -107,9 +125,18 @@ for(let m=0;m<4;m++){
 }
 assert.equal(grow.won.length,Object.keys(playBank).length);
 assert.equal(grow.wrong.length,0);
+assert(main.innerHTML.includes('我的收藏') || document.querySelector('nav').innerHTML.includes('我的收藏'));
+press('star:'+ids.at(-1));
+location.hash='#stars';render();
+assert(main.innerHTML.includes('#read/'+ids.at(-1)));
+
 `);
 openApp()(
-  `assert.equal(grow.won.length,Object.keys(playBank).length);assert.equal(state.last,ids.at(-1));`,
+  `assert.equal(grow.won.length,Object.keys(playBank).length);assert.equal(state.last,ids.at(-1));
+assert(state.marks.includes(ids.at(-1)));
+location.hash='#stars';render();
+press('star:'+ids.at(-1));
+assert.equal(state.marks.length,0);`,
 );
 for (const f of ["touch.js", "offline.js"]) new vm.Script(readFile(f));
-console.log("OK: reader, search, flashcards, games, mistakes, progress and reload.");
+console.log("OK: reader, favorites, search, flashcards, games, mistakes, progress and reload.");
